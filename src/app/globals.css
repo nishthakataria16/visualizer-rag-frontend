@@ -1,0 +1,548 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Neural Graph theme colors */
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent-hover: var(--accent-hover);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  /* Existing colors */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Typography */
+  --font-display: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+
+  /* Spacing scale - 4px base unit */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Component-specific spacing */
+  --sidebar-width: 280px;
+  --sidebar-collapsed: 64px;
+  --header-height: 4rem;
+  --container-max: 1400px;
+
+  /* Shadows - Neural theme */
+  --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px oklch(0 0 0 / 0.25);
+
+  /* Animation timing */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --easing-out: cubic-bezier(0, 0, 0.2, 1);
+  --easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* VisualizerAI Theme - Light Mode */
+  --background: oklch(0.99 0.005 200);
+  --foreground: oklch(0.09 0.02 220);
+
+  /* Surface layers with modern gradient feel */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.09 0.02 220);
+  --surface: oklch(0.97 0.008 210);
+  --surface-hover: oklch(0.95 0.012 210);
+
+  /* Popover */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.09 0.02 220);
+
+  /* Primary - Modern Indigo/Purple gradient */
+  --primary: oklch(0.42 0.22 265);
+  --primary-hover: oklch(0.52 0.22 265);
+  --primary-foreground: oklch(0.99 0.005 200);
+
+  /* Secondary - Refined surface */
+  --secondary: oklch(0.96 0.008 210);
+  --secondary-foreground: oklch(0.09 0.02 220);
+
+  /* Muted */
+  --muted: oklch(0.96 0.008 210);
+  --muted-foreground: oklch(0.42 0.04 220);
+
+  /* Accent - Modern Teal/Cyan */
+  --accent: oklch(0.58 0.18 180);
+  --accent-hover: oklch(0.68 0.18 180);
+  --accent-foreground: oklch(0.99 0.005 200);
+
+  /* Semantic colors - Modern vibrant */
+  --destructive: oklch(0.68 0.24 12);
+  --success: oklch(0.64 0.16 145);
+  --warning: oklch(0.72 0.16 65);
+
+  /* Borders and inputs - Modern subtle */
+  --border: oklch(0.89 0.01 220);
+  --input: oklch(0.98 0.005 220);
+  --ring: oklch(0.42 0.22 265);
+
+  /* Chart colors - Modern data visualization palette */
+  --chart-1: oklch(0.58 0.18 180);
+  --chart-2: oklch(0.65 0.20 220);
+  --chart-3: oklch(0.42 0.22 265);
+  --chart-4: oklch(0.72 0.16 300);
+  --chart-5: oklch(0.60 0.18 140);
+
+  /* Sidebar - Modern dark sidebar */
+  --sidebar: oklch(0.11 0.02 220);
+  --sidebar-foreground: oklch(0.85 0.01 220);
+  --sidebar-primary: oklch(0.42 0.22 265);
+  --sidebar-primary-foreground: oklch(0.99 0.005 200);
+  --sidebar-accent: oklch(0.16 0.02 220);
+  --sidebar-accent-foreground: oklch(0.85 0.01 220);
+  --sidebar-border: oklch(0.20 0.02 220);
+  --sidebar-ring: oklch(0.42 0.22 265);
+
+  /* Text hierarchy - Modern contrast */
+  --text-primary: oklch(0.09 0.02 220);
+  --text-secondary: oklch(0.32 0.04 220);
+  --text-tertiary: oklch(0.52 0.04 220);
+}
+
+.dark {
+  /* VisualizerAI Theme - Dark Mode */
+  --background: oklch(0.06 0.01 220);
+  --foreground: oklch(0.96 0.005 220);
+
+  /* Surface layers - Modern elevated surfaces */
+  --card: oklch(0.10 0.015 220);
+  --card-foreground: oklch(0.96 0.005 220);
+  --surface: oklch(0.10 0.015 220);
+  --surface-hover: oklch(0.13 0.015 220);
+
+  /* Popover */
+  --popover: oklch(0.10 0.015 220);
+  --popover-foreground: oklch(0.96 0.005 220);
+
+  /* Primary - Vibrant indigo/purple for dark mode */
+  --primary: oklch(0.65 0.22 265);
+  --primary-hover: oklch(0.75 0.22 265);
+  --primary-foreground: oklch(0.06 0.01 220);
+
+  /* Secondary */
+  --secondary: oklch(0.15 0.015 220);
+  --secondary-foreground: oklch(0.96 0.005 220);
+
+  /* Muted */
+  --muted: oklch(0.15 0.015 220);
+  --muted-foreground: oklch(0.65 0.04 220);
+
+  /* Accent - Bright teal/cyan for dark mode */
+  --accent: oklch(0.72 0.18 180);
+  --accent-hover: oklch(0.82 0.18 180);
+  --accent-foreground: oklch(0.08 0.01 240);
+
+  /* Semantic colors - adjusted for dark mode */
+  --destructive: oklch(0.70 0.25 15);
+  --success: oklch(0.70 0.18 150);
+  --warning: oklch(0.80 0.15 60);
+
+  /* Borders and inputs - subtle with transparency */
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.65 0.25 240);
+
+  /* Chart colors - vibrant for dark mode */
+  --chart-1: oklch(0.70 0.22 280);
+  --chart-2: oklch(0.75 0.20 200);
+  --chart-3: oklch(0.65 0.25 240);
+  --chart-4: oklch(0.80 0.18 320);
+  --chart-5: oklch(0.70 0.20 160);
+
+  /* Sidebar - deep neural theme */
+  --sidebar: oklch(0.10 0.02 240);
+  --sidebar-foreground: oklch(0.95 0.02 240);
+  --sidebar-primary: oklch(0.70 0.22 280);
+  --sidebar-primary-foreground: oklch(0.08 0.01 240);
+  --sidebar-accent: oklch(0.18 0.02 240);
+  --sidebar-accent-foreground: oklch(0.95 0.02 240);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.65 0.25 240);
+
+  /* Text hierarchy for dark mode */
+  --text-primary: oklch(0.95 0.02 240);
+  --text-secondary: oklch(0.75 0.05 240);
+  --text-tertiary: oklch(0.55 0.05 240);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variation-settings: "opsz" auto;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography scale */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-medium leading-tight tracking-tight;
+    color: var(--text-primary);
+  }
+
+  h1 { @apply text-3xl lg:text-4xl; }
+  h2 { @apply text-2xl lg:text-3xl; }
+  h3 { @apply text-xl lg:text-2xl; }
+  h4 { @apply text-lg lg:text-xl; }
+  h5 { @apply text-base lg:text-lg; }
+  h6 { @apply text-sm lg:text-base; }
+
+  p {
+    @apply text-base leading-relaxed;
+    color: var(--text-secondary);
+  }
+
+  small, .text-small {
+    @apply text-sm leading-normal;
+    color: var(--text-tertiary);
+  }
+
+  /* Focus improvements */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* Better selection colors */
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  ::-moz-selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Neural Graph Animations */
+@layer utilities {
+  /* Pulse animation for neural nodes */
+  @keyframes neural-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(120, 58, 237, 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(120, 58, 237, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(120, 58, 237, 0);
+    }
+  }
+
+  /* Shimmer effect for loading states */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Bounce in animation */
+  @keyframes bounce-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Slide up animation */
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gradient animation */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Fade in animation */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Neural network data flow */
+  @keyframes data-flow {
+    0% {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    100% {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+  }
+
+  /* Energy pulse for rings */
+  @keyframes energy-pulse {
+    0% {
+      opacity: 0.8;
+      filter: brightness(1);
+    }
+    50% {
+      opacity: 1;
+      filter: brightness(1.2);
+    }
+    100% {
+      opacity: 0.8;
+      filter: brightness(1);
+    }
+  }
+
+  /* Smooth layout transition */
+  @keyframes layout-shift {
+    from {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(var(--translate-x, 0), var(--translate-y, 0)) scale(0.95);
+      opacity: 0.8;
+    }
+    to {
+      transform: translate(var(--final-x, 0), var(--final-y, 0)) scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Utility classes */
+  .animate-neural-pulse {
+    animation: neural-pulse 2s infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+
+  .animate-gradient {
+    background-size: 400% 400%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-data-flow {
+    animation: data-flow 2s ease-in-out infinite;
+  }
+
+  .animate-energy-pulse {
+    animation: energy-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-layout-shift {
+    animation: layout-shift 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Glass morphism utility */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Neural glow effect */
+  .neural-glow {
+    box-shadow: 
+      0 0 20px rgba(120, 58, 237, 0.3),
+      0 0 40px rgba(120, 58, 237, 0.1),
+      inset 0 0 20px rgba(120, 58, 237, 0.1);
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Click effect */
+  .click-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .click-effect::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+  }
+
+  .click-effect:active::before {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
